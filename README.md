@@ -37,7 +37,13 @@ npm run dev
 
 Vite prints the local development URL in the terminal (usually `http://localhost:5173`).
 
+## Available commands
 
+```bash
+npm run dev      # Start the Vite development server
+npm run build    # Create a production build in dist/
+npm run preview  # Preview the production build locally
+npm run lint     # Run Oxlint
 ```
 
 ## Navigation
@@ -57,6 +63,7 @@ Vite prints the local development URL in the terminal (usually `http://localhost
 | Stock Movement | `/stock-transactions` | Stock in/out history |
 | Reports | `/reports` | Generate previews and download CSV reports |
 | Account | `/account` | Demo account information |
+
 
 ## Project structure
 
