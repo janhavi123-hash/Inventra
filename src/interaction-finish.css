@@ -1,0 +1,32 @@
+/* Final accents and interaction polish within the shared violet/navy theme. */
+.topbar-profile-button{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid #a89aff83;border-radius:50%;background:linear-gradient(135deg,#716ff0,#b35aab);color:#fff;font:800 15px Manrope,sans-serif;box-shadow:0 5px 16px #6957d63d;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.topbar-profile-button:hover{transform:translateY(-2px) scale(1.06);filter:brightness(1.12);box-shadow:0 9px 22px #7664ec66}
+.topbar-profile-button:focus-visible{outline:3px solid #f18baf;outline-offset:3px}
+.logout-button{min-height:38px;padding-inline:12px;border-color:#44516b;background:#202c43;color:#e1e6f2}.logout-button:hover{border-color:#ab9cff;background:#303451;color:#fff}
+.app-layout .export-button{border-color:#7568bb;background:linear-gradient(105deg,#393963,#463451);color:#e5ddff;box-shadow:0 5px 14px #060b183d;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.app-layout .export-button:hover{transform:translateY(-1px);border-color:#b2a3ff;background:linear-gradient(105deg,#4b477f,#603c60);color:#fff;box-shadow:0 8px 18px #060b1866}
+.app-layout .export-button svg{color:#c5b8ff}
+.app-layout .account-page{background:radial-gradient(ellipse at 12% 8%,#7189bd1a,transparent 46%),#141e32}
+.app-layout .account-panel{border-color:#3b4962;background:linear-gradient(145deg,#202c43,#1b273d)}
+.app-layout .account-hero{border-bottom:1px solid #3b4962;background:linear-gradient(110deg,#27364f,#2b354a)}
+.app-layout .account-hero h2{color:#f3f5fc}.app-layout .account-hero p{color:#bdc7d8}
+.app-layout .account-avatar{border-color:#53617a;background:linear-gradient(145deg,#777eff,#956fd2);box-shadow:0 7px 22px #050a1850;color:#fff}
+.app-layout .account-detail .detail-icon{background:#2d3b54;color:#b4c1ff}
+.app-layout .account-detail:hover .detail-icon{background:#3a4665}
+.app-layout .account-note{border-color:#3b4962;color:#aebbd0}
+.app-layout .area-chart .chart-series{transform-box:fill-box;transform-origin:center;animation:chart-series-waver 4.8s ease-in-out infinite}
+.app-layout .area-chart .chart-line{stroke-dasharray:1400;stroke-dashoffset:1400;animation:chart-line-enter 1.55s cubic-bezier(.22,1,.36,1) forwards,chart-line-breathe 3.8s 1.55s ease-in-out infinite}
+.app-layout .area-chart .chart-area{opacity:.25;animation:chart-area-reveal 1.5s .15s ease-out both}
+.app-layout .area-chart .chart-point{transform-box:fill-box;transform-origin:center;animation:chart-point-pulse 2.6s ease-in-out infinite}
+.premium-landing .preview-sales-panel .area-chart .chart-line{stroke-dasharray:1400;stroke-dashoffset:1400;animation:chart-line-enter 1.55s cubic-bezier(.22,1,.36,1) forwards,chart-line-breathe 3.8s 1.55s ease-in-out infinite}
+.premium-landing .preview-sales-panel .area-chart .chart-series{transform-box:fill-box;transform-origin:center;animation:chart-series-waver 4.8s ease-in-out infinite}
+.login-page .login-form .login-input input{color:#f5f4ff!important;-webkit-text-fill-color:#f5f4ff!important;caret-color:#ff91a4;color-scheme:dark}
+.login-page .login-form .login-input input::selection{background:#8f7cff;color:#fff}
+.login-page .login-form .login-input input:-webkit-autofill,.login-page .login-form .login-input input:-webkit-autofill:hover,.login-page .login-form .login-input input:-webkit-autofill:focus{-webkit-text-fill-color:#f5f4ff!important;caret-color:#ff91a4;-webkit-box-shadow:0 0 0 1000px #131e32 inset;box-shadow:0 0 0 1000px #131e32 inset;transition:background-color 9999s ease-out 0s}
+@keyframes chart-series-waver{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.018)}}
+@keyframes chart-line-enter{to{stroke-dashoffset:0}}
+@keyframes chart-line-breathe{0%,100%{filter:drop-shadow(0 0 1px #b3a4ff35)}50%{filter:drop-shadow(0 0 5px #b3a4ff9c)}}
+@keyframes chart-area-reveal{from{opacity:.02}to{opacity:.25}}
+@keyframes chart-point-pulse{0%,100%{transform:scale(.9);filter:drop-shadow(0 0 1px #bcaeff45)}50%{transform:scale(1.35);filter:drop-shadow(0 0 5px #bcaeffa6)}}
+@media(max-width:560px){.topbar-profile-button{width:34px;height:34px;flex-basis:34px;font-size:13px}.topbar-actions{gap:8px}.logout-button{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.topbar-profile-button,.app-layout .area-chart .chart-series,.app-layout .area-chart .chart-line,.app-layout .area-chart .chart-area,.app-layout .area-chart .chart-point,.premium-landing .preview-sales-panel .area-chart .chart-line,.premium-landing .preview-sales-panel .area-chart .chart-series{animation:none!important;transition:none!important;transform:none!important;stroke-dashoffset:0!important;filter:none!important}}

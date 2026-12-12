@@ -1,0 +1,80 @@
+/* Tighter page gutters and a comfortable landing-page type scale. */
+.premium-landing .landing-nav{width:100%;max-width:none;margin:0;padding-inline:clamp(18px,2vw,34px)}
+.premium-landing .premium-nav{min-height:86px;gap:clamp(18px,2.4vw,42px)}
+.premium-landing .premium-nav .landing-brand{font-size:24px;gap:13px}
+.premium-landing .premium-nav .landing-brand>span:last-child{gap:2px}
+.premium-landing .premium-nav .landing-brand small{font-size:12px;line-height:1.35;letter-spacing:.13em;color:#bbc5db}
+.premium-landing .premium-nav .landing-mark{width:48px;height:48px;font-size:23px}
+.premium-landing .premium-nav nav{gap:clamp(10px,1vw,17px)}
+.premium-landing .premium-nav nav>a:not(.landing-login):not(.landing-nav-cta),.premium-landing .premium-nav .landing-login{font-size:16px}
+.premium-landing .premium-nav .landing-nav-cta{font-size:15px}
+.premium-landing .premium-hero{padding-inline:clamp(18px,2vw,36px)}
+.premium-landing .premium-hero-inner{width:100%;max-width:none;gap:clamp(28px,4vw,76px)}
+.premium-landing .premium-hero h1{font-size:clamp(58px,6vw,96px);line-height:1.03}
+.premium-landing .premium-hero-description{max-width:700px;font-size:clamp(18px,1.35vw,21px);line-height:1.72}
+.premium-landing .premium-kicker{font-size:14px;letter-spacing:.12em}
+.premium-landing .premium-button{min-height:56px;padding-inline:25px;font-size:16px}
+.premium-landing .premium-text-link{font-size:16px}
+.premium-landing .premium-proof-points{font-size:14px;gap:12px 22px}
+.premium-landing .premium-section,.premium-landing .premium-cta,.premium-landing .premium-footer{width:calc(100% - 56px);max-width:none}
+.premium-landing .premium-section{padding-block:clamp(58px,6vw,92px)}
+.premium-landing .premium-features,.premium-landing .premium-modules,.premium-landing .premium-workflow{padding-inline:clamp(22px,3vw,48px)}
+.premium-landing .premium-dashboard-section{width:calc(100% - 56px);margin-inline:auto;padding-inline:clamp(22px,3vw,48px)}
+.premium-landing .premium-section-heading h2,.premium-landing .workflow-copy h2,.premium-landing .why-copy h2{font-size:clamp(36px,3.8vw,56px);line-height:1.1}
+.premium-landing .premium-section-label{font-size:14px;letter-spacing:.13em}
+.premium-landing .premium-section-heading>p:last-child,.premium-landing .module-heading>p,.premium-landing .workflow-copy>p:not(.premium-section-label),.premium-landing .why-copy>p:not(.premium-section-label){font-size:17px;line-height:1.7}
+.premium-landing .premium-feature-grid{gap:20px}
+.premium-landing .premium-feature-card{min-height:270px;padding:27px}
+.premium-landing .premium-feature-icon{width:46px;height:46px;font-size:20px}
+.premium-landing .premium-feature-card h3{font-size:20px;line-height:1.35}
+.premium-landing .premium-feature-card p{font-size:15px;line-height:1.7}
+.premium-landing .premium-tag-row span{font-size:11px;padding:5px 8px}
+.premium-landing .premium-module-grid{gap:17px}
+.premium-landing .premium-module-card{min-height:195px;padding:23px}
+.premium-landing .premium-module-icon{width:42px;height:42px;font-size:19px}
+.premium-landing .premium-module-card h3{font-size:19px}
+.premium-landing .premium-module-card p{font-size:15px;line-height:1.65}
+.premium-landing .premium-dashboard-section .premium-section-heading>p:last-child{font-size:17px}
+.premium-landing .landing-dashboard-preview{width:100%;max-width:none}
+.premium-landing .preview-dash-top h3{font-size:19px}
+.premium-landing .preview-dash-top small,.premium-landing .preview-dash-top>span{font-size:11px}
+.premium-landing .preview-dash-metrics small{font-size:11px}.premium-landing .preview-dash-metrics strong{font-size:21px}
+.premium-landing .preview-panel-heading b{font-size:13px}.premium-landing .preview-panel-heading small{font-size:10px}
+.premium-landing .preview-category-row,.premium-landing .preview-product-row>span:nth-child(2)>b,.premium-landing .preview-best-row{font-size:11px}
+.premium-landing .preview-product-row>span:nth-child(2)>small{font-size:10px}
+.premium-landing .workflow-step{min-height:98px;padding:20px}.premium-landing .workflow-step h3{font-size:18px}.premium-landing .workflow-step p{font-size:15px}
+.premium-landing .why-copy li{font-size:15px;line-height:1.6}
+.premium-landing .insight-grid{gap:18px}.premium-landing .insight-card{min-height:250px;padding:23px}
+.premium-landing .insight-top{font-size:12px}.premium-landing .insight-card h3{font-size:17px}
+.premium-landing .insight-seller-row{font-size:13px}.premium-landing .insight-card>small,.premium-landing .insight-bottom-line{font-size:13px}
+.premium-landing .premium-cta{padding:clamp(30px,4vw,54px)}.premium-landing .premium-cta h2{font-size:clamp(32px,3.5vw,48px)}.premium-landing .premium-cta p:last-child{font-size:16px}
+.premium-landing .premium-footer{gap:clamp(24px,4vw,60px);padding-block:35px;font-size:14px}
+.premium-landing .footer-link-col b{font-size:15px}.premium-landing .footer-link-col a,.premium-landing .footer-note p{font-size:14px;line-height:1.7}
+@media(max-width:760px){
+  .premium-landing .premium-nav{min-height:72px;padding-inline:16px}
+  .premium-landing .premium-nav .landing-brand{font-size:20px;gap:9px}
+  .premium-landing .premium-nav .landing-brand small{font-size:10px}
+  .premium-landing .premium-nav .landing-mark{width:40px;height:40px}
+  .premium-landing .premium-nav nav{gap:2px}
+  .premium-landing .premium-hero{padding-inline:22px}
+  .premium-landing .premium-hero h1{font-size:clamp(48px,10vw,70px)}
+  .premium-landing .premium-hero-description{font-size:17px}
+  .premium-landing .premium-section,.premium-landing .premium-cta,.premium-landing .premium-footer,.premium-landing .premium-dashboard-section{width:calc(100% - 32px)}
+  .premium-landing .premium-section{padding-block:48px}
+  .premium-landing .premium-features,.premium-landing .premium-modules,.premium-landing .premium-workflow,.premium-landing .premium-dashboard-section{padding-inline:20px}
+  .premium-landing .premium-section-heading h2,.premium-landing .workflow-copy h2,.premium-landing .why-copy h2{font-size:clamp(32px,7vw,42px)}
+  .premium-landing .premium-section-heading>p:last-child,.premium-landing .module-heading>p,.premium-landing .workflow-copy>p:not(.premium-section-label),.premium-landing .why-copy>p:not(.premium-section-label){font-size:15px}
+  .premium-landing .premium-feature-card{min-height:230px;padding:20px}
+  .premium-landing .premium-feature-card h3{font-size:18px}.premium-landing .premium-feature-card p{font-size:14px}
+  .premium-landing .premium-module-card{min-height:175px;padding:18px}
+  .premium-landing .premium-module-card h3{font-size:17px}.premium-landing .premium-module-card p{font-size:13px}
+  .premium-landing .premium-cta{padding:27px 22px}
+  .premium-landing .premium-cta h2{font-size:30px}.premium-landing .premium-cta p:last-child{font-size:15px}
+}
+@media(max-width:420px){
+  .premium-landing .premium-nav .landing-brand{font-size:17px}.premium-landing .premium-nav .landing-brand small{font-size:9px}
+  .premium-landing .premium-hero{padding-inline:17px}.premium-landing .premium-hero h1{font-size:clamp(42px,11vw,54px)}
+  .premium-landing .premium-section,.premium-landing .premium-cta,.premium-landing .premium-footer,.premium-landing .premium-dashboard-section{width:calc(100% - 24px)}
+  .premium-landing .premium-feature-card{min-height:unset}.premium-landing .premium-feature-card p{font-size:14px}
+  .premium-landing .premium-module-card{min-height:unset}.premium-landing .premium-module-card h3{font-size:16px}.premium-landing .premium-module-card p{font-size:13px}
+}

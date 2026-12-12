@@ -1,0 +1,5 @@
+.spotlight-card{position:relative;isolation:isolate;overflow:hidden}
+.spotlight-card::after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;opacity:0;background:radial-gradient(230px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),var(--spotlight-color),transparent 78%);transition:opacity .25s ease}
+.spotlight-card:hover::after,.spotlight-card:focus-within::after{opacity:1}
+.spotlight-card>*{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.spotlight-card::after{transition:none}}

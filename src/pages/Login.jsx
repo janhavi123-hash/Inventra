@@ -1,4 +1,11 @@
-function Login() {
-  return <h1>Login</h1>;
+import { useState } from "react";
+import { FiArrowLeft, FiBox, FiEye, FiEyeOff, FiLock, FiMail } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { authenticateUser } from "../services/localStore";
+
+export default function Login({ onLogin }) {
+  const [showPassword,setShowPassword]=useState(false);
+  const [error,setError]=useState("");
+  const submit=(event)=>{event.preventDefault();const form=new FormData(event.currentTarget);const email=String(form.get("email")||"").trim();const password=String(form.get("password")||"");if(!email||!password){setError("Enter your email and password to continue.");return;}const user=authenticateUser(email,password);if(!user){setError("We couldn’t find an active account with those details.");return;}setError("");event.currentTarget.reset();setShowPassword(false);onLogin(user);};
+  return <main className="login-page"><div className="login-backdrop"/><section className="login-shell"><div className="login-brand-panel"><Link to="/" className="landing-brand"><span className="landing-mark"><FiBox/></span><span>INVENTRA<small>SUPERMARKET INVENTORY</small></span></Link><div className="login-message"><p className="landing-kicker">YOUR STORE, IN CLEAR VIEW</p><h1>Good to see you again.</h1><p>Sign in to continue to your inventory workspace.</p></div><div className="login-brand-bottom">A simpler way to stay on top of stock.</div></div><div className="login-form-panel"><Link to="/" className="back-home"><FiArrowLeft/> Back to home</Link><div className="login-heading"><span className="login-icon"><FiLock/></span><p className="landing-kicker">INVENTRA WORKSPACE</p><h2>Welcome back</h2><p>Use the account details created for your store.</p></div><form className="login-form" onSubmit={submit}><label>Email address<span className="login-input"><FiMail/><input name="email" type="email" autoComplete="username" placeholder="name@example.com" required/></span></label><label>Password<span className="login-input"><FiLock/><input name="password" type={showPassword?"text":"password"} autoComplete="current-password" placeholder="Enter your password" required/><button type="button" onClick={()=>setShowPassword(!showPassword)} aria-label={showPassword?"Hide password":"Show password"}>{showPassword?<FiEyeOff/>:<FiEye/>}</button></span></label>{error&&<p role="alert" className="login-error">{error}</p>}<button type="submit" className="hero-cta login-submit">Log in to dashboard <FiArrowLeft className="login-submit-arrow"/></button></form><p className="signup-prompt">New to Inventra? <Link to="/signup">Create a store</Link></p></div></section></main>;
 }
-export default Login;

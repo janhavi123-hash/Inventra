@@ -1,32 +1,42 @@
 # Inventra
 
-Inventra is for a supermarket inventory management system. It provides a single workspace for reviewing stock, sales, suppliers, purchases, customers, staff, warehouses, payments, and stock movements.
+Inventra is a React frontend demonstration for managing supermarket inventory, sales, staff, and attendance. It currently has **no backend**. All demo records and login data live in browser `localStorage`.
+
+## User journey
+
+1. **Landing page (`/`)** explains the Inventra product and links to login and store setup.
+2. **Store setup (`/signup`)** creates a store owner, a unique store ID, store settings, and an independent starter dataset.
+3. **Login (`/login`)** checks the demo credentials stored in the browser and loads the associated store and role.
+4. **Dashboard (`/dashboard`)** summarizes inventory, low stock, sales, payments, categories, and recent activity from that store's records.
+5. **Workspace modules** provide searchable, filterable, sortable and paginated tables with forms, actions, and CSV export when the user's permissions allow it.
 
 ## Features
 
-- **Overview dashboard** with product, stock, sales, and pending payment summaries.
-- **Sales trend chart** with selectable date ranges and a category distribution chart.
-- **Inventory workspaces** for Products, Categories, Suppliers, Purchases, Sales, Customers, Employees, Warehouses, Payments, and Stock Movement.
-- **Record management** with search, status filters, sorting, pagination (10 rows per page), record details, add/edit forms, delete confirmation, and CSV export.
-- **Form validation** for required values, nonnegative numeric values, phone numbers, email addresses, and duplicate category codes.
-- **Notifications** for low/out-of-stock products and pending payments, with unread state controls.
-- **Reports** for inventory, categories, sales, and annual sales, including previews and CSV downloads.
-- **Account page** for the current demo manager profile.
-- Responsive green-and-white interface with lightweight chart animation.
+- Maintains the Inventra landing page, purple accent details, and dark premium workspace theme.
+- Every new store starts with independent copies of the ten sample products and associated demo categories, suppliers, purchases, sales, customers, employees, warehouses, payments, and stock movements.
+- Existing saved non-empty data is retained. A one-time seed version prevents dashboard reloads from duplicating starter records.
+- Store-specific low-stock threshold controls dashboard and product status calculations; an authorized administrator can change it in **Account → Workspace settings**.
+- Employee records are separate from staff login accounts. A staff account may optionally link to an existing employee without creating a duplicate.
+- Admins create and manage staff accounts, link employees, set temporary demo passwords, activate/deactivate accounts, reset passwords, and choose individual permissions.
+- Staff navigation, routes, exports, and create/edit/delete actions are checked against their saved permissions. Admins have full access to their own store.
+- Attendance supports employee self-service check-in/check-out for linked logins and admin/attendance-manager tracking for any employee, including employees without logins.
+- Check-in and check-out timestamps are recorded automatically. Duration is calculated from timestamps; incomplete shifts do not have working-hour totals. Authorized corrections keep before/after values, editor, and timestamp.
+- Attendance overview includes present/absent/on-leave/incomplete/late counts, daily and monthly hours, and date, employee, and status filters.
+- Employee profile details include employment information, attendance history, hours, and linked-account status.
+- Notifications persist per store, have read/unread state, support mark-all-read and clear-all, and are filtered by relevant permissions.
+- Activity log records important inventory, sales, employee, attendance, staff, and settings changes with the acting user, timestamp, module, and affected record.
+- Store IDs isolate local records and staff accounts. Logging in with an account selects its assigned store.
+- CSV export, pagination (10 rows per page), responsive layouts, readable status indicators, and subtle motion remain available.
 
-## Technology
+## Demo account
 
-- React 19
-- Vite 8
-- React Router
-- React Icons
-- Oxlint
-- Plain CSS and SVG charts (no charting library required)
+The initial sample store uses:
 
-## Requirements
+- Email: `admin@inventra.local`
+- Password: `admin123`
+- Store ID: `STORE001`
 
-- Node.js compatible with the Vite version in `package.json`
-- npm
+Use **Get started** on the landing page to create another demo store. The owner becomes its administrator. An admin can create staff accounts from **Staff management**.
 
 ## Run locally
 
@@ -35,39 +45,58 @@ npm install
 npm run dev
 ```
 
-Vite prints the local development URL in the terminal (usually `http://localhost:5173`).
+Vite prints the development URL, usually `http://localhost:5173`.
 
-## Navigation
+## Important demo limitations
 
-| Page | Route | Purpose |
-| --- | --- | --- |
-| Overview | `/` | Current inventory and sales summary |
-| Products | `/products` | Product catalog and quantities |
-| Categories | `/categories` | Product category organization |
-| Suppliers | `/suppliers` | Supplier directory |
-| Purchases | `/purchases` | Incoming orders and purchase records |
-| Sales | `/sales` | Sales and invoice records |
-| Customers | `/customers` | Customer records |
-| Employees | `/employees` | Store employee records |
-| Warehouses | `/warehouses` | Storage locations and capacity |
-| Payments | `/payments` | Payment records and status |
-| Stock Movement | `/stock-transactions` | Stock in/out history |
-| Reports | `/reports` | Generate previews and download CSV reports |
-| Account | `/account` | Demo account information |
+- Passwords, accounts, permissions, and business records are stored in the browser and can be inspected or changed by the person using that browser. This is not secure authentication.
+- Store isolation and authorization are client-side demonstrations. They are not protection against a malicious user editing browser storage or JavaScript.
+- Data belongs to the current browser profile. It does not sync between users, devices, or browsers, and clearing site storage removes it.
+- Attendance and working hours are local records; they do not connect to payroll, biometric devices, GPS, or a time clock.
+- A production version needs server-side authentication, tenant-scoped database records, permission enforcement, audit storage, and validated APIs.
 
+## Local data architecture
 
-## Project structure
+- `src/services/localStore.js` owns the versioned LocalStorage keys for stores, users, and store-scoped datasets. It creates a starter dataset once for each store and attaches the store ID to each record.
+- `src/context/InventoryContext.jsx` exposes inventory CRUD, activity entries, notification state, attendance check-in/out, and automatic hour calculation to React pages.
+- `src/utils/permissions.js` defines the permission catalogue and authorization helper used by navigation, routes, and module actions.
+- `src/utils/currentUser.js` reads the logged-in demo account and its store, linked employee, role, and permissions from the current browser session.
+- `src/data/products.js` contains the ten-record sample datasets used for store initialization.
 
-```text
-src/
-├── components/   # Shared layout, sidebar, and chart components
-├── context/      # Frontend inventory state and localStorage persistence
-├── data/         # Seed records for the demo
-├── hooks/        # Shared React hooks
-├── pages/        # Dashboard, reports, account, and module screens
-├── utils/        # Date, currency, and chart calculations
-├── App.jsx       # Application routes
-├── App.css       # Main application styling
-└── improvements.css
-```
+The separated store service/context boundaries are intended to make a later API-backed implementation easier, but no API or backend adapter is included today.
 
+## Main routes
+
+| Screen | Route |
+|---|---|
+| Landing | `/` |
+| Login | `/login` |
+| Store setup | `/signup` |
+| Dashboard | `/dashboard` |
+| Account and store settings | `/dashboard/account` |
+| Staff management | `/dashboard/staff` |
+| Attendance | `/dashboard/attendance` |
+| Activity log | `/dashboard/activity` |
+| Reports | `/dashboard/reports` |
+| Products | `/dashboard/products` |
+| Categories | `/dashboard/categories` |
+| Suppliers | `/dashboard/suppliers` |
+| Purchases | `/dashboard/purchases` |
+| Sales | `/dashboard/sales` |
+| Customers | `/dashboard/customers` |
+| Employees | `/dashboard/employees` |
+| Warehouses | `/dashboard/warehouses` |
+| Payments | `/dashboard/payments` |
+| Stock movement | `/dashboard/stock-transactions` |
+
+## Technology
+
+- React 19 and Vite 8
+- React Router
+- React Icons
+- CSS and SVG charts
+- Browser `localStorage` and `sessionStorage` for demo persistence and login session
+
+## UI component attribution
+
+The pointer-following SpotlightCard interaction is adapted from [React Bits](https://github.com/DavidHDev/react-bits). See [REACTBITS-NOTICE.md](./REACTBITS-NOTICE.md) for attribution and license terms.
